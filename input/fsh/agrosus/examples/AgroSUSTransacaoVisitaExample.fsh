@@ -27,7 +27,7 @@ Description: "Registro atômico e idempotente do paciente, visita, anamnese e pr
 * entry[anamnese].request.url = "QuestionnaireResponse"
 * entry[anamnese].request.ifNoneExist = "identifier=https://mareia.nutes.ufpe.br/fhir/sid/agrosus-anamnese|ANAMNESE-2026-000001"
 
-* entry[proveniencia].fullUrl = "urn:uuid:6f1c2a4e-0b7d-4c55-9a3e-2d8f7b1c0a04"
+* entry[proveniencia].fullUrl = "https://mareia.nutes.ufpe.br/fhir/Provenance/agrosus-provenance-anamnese-exemplo"
 * entry[proveniencia].resource = agrosus-provenance-anamnese-exemplo
-* entry[proveniencia].request.method = #POST
-* entry[proveniencia].request.url = "Provenance"
+* entry[proveniencia].request.method = #PUT
+* entry[proveniencia].request.url = "Provenance/agrosus-provenance-anamnese-exemplo"

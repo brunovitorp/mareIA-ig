@@ -2,7 +2,7 @@ Profile: AgroSUSTransacaoVisita
 Parent: Bundle
 Id: agrosus-transacao-visita
 Title: "Transação da Visita do ACS AgroSUS"
-Description: "Bundle transacional e idempotente enviado pelo aplicativo do ACS à Plataforma mareIA (via fhir-adapter) para registrar o paciente, a visita, a resposta da anamnese e sua proveniência em uma única operação atômica, podendo incluir os sinais vitais, o resultado de colinesterase, o plano de acompanhamento e o alerta gerados na mesma visita. Segue o padrão de gravação da plataforma: criação com POST condicional (ifNoneExist), de modo que o reenvio pela fila offline não duplique registros e o cadastro do paciente, compartilhado entre os cenários, nunca seja sobrescrito. Atualizações de recursos existentes não usam esta transação: são feitas com PUT e If-Match."
+Description: "Bundle transacional e idempotente enviado pelo aplicativo do ACS à Plataforma mareIA (via fhir-adapter) para registrar o paciente, a visita, a resposta da anamnese e sua proveniência em uma única operação atômica, podendo incluir os sinais vitais, o resultado de colinesterase, o plano de acompanhamento e o alerta gerados na mesma visita. Segue o padrão de gravação da plataforma: criação com POST condicional (ifNoneExist), de modo que o reenvio pela fila offline não duplique registros e o cadastro do paciente, compartilhado entre os cenários, nunca seja sobrescrito. A proveniência, que não tem identifier no FHIR R4, vai com PUT em Provenance/<id>, com id determinístico gerado a partir da coleta (ex.: UUID v5), o que também torna o reenvio idempotente. Atualizações de recursos existentes não usam esta transação: são feitas com PUT e If-Match."
 
 * type = #transaction
 * identifier 1..1 MS
@@ -27,24 +27,29 @@ Description: "Bundle transacional e idempotente enviado pelo aplicativo do ACS �
 * entry.resource 1..1 MS
 * entry.search 0..0
 * entry.request 1..1 MS
-* entry.request.method = #POST
 * entry.request.url 1..1 MS
 * entry.request.ifNoneExist MS
 * entry.response 0..0
 
 * entry[paciente].resource only AgroSUSPatient
+* entry[paciente].request.method = #POST
 * entry[paciente].request.ifNoneExist 1..1
 * entry[paciente].request.ifNoneExist ^short = "Busca do paciente pelo CPF (identifier=<sistema do CPF>|<cpf>): o cadastro existente é mantido."
 
 * entry[visita].resource only AgroSUSVisitaACS
+* entry[visita].request.method = #POST
 * entry[visita].request.ifNoneExist 1..1
 * entry[visita].request.ifNoneExist ^short = "Busca pelo identificador da visita: o reenvio não duplica."
 
 * entry[anamnese].resource only AgroSUSAnamneseResponse
+* entry[anamnese].request.method = #POST
 * entry[anamnese].request.ifNoneExist 1..1
 * entry[anamnese].request.ifNoneExist ^short = "Busca pelo identificador da anamnese: o reenvio não duplica."
 
 * entry[proveniencia].resource only AgroSUSProvenance
-* entry[proveniencia].request.ifNoneExist ^short = "Opcional: Provenance não tem identifier no FHIR R4."
+* entry[proveniencia].request.method = #PUT
+* entry[proveniencia].request.url ^short = "Provenance/<id>, com o mesmo id do recurso (determinístico, gerado a partir da coleta)"
+* entry[proveniencia].request.ifNoneExist 0..0
+* entry[proveniencia].request ^short = "PUT com id determinístico: Provenance não tem identifier no FHIR R4, então o reenvio é idempotente pelo id"
 
 * signature MS
