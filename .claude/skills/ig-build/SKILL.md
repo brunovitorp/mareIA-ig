@@ -10,7 +10,7 @@ Etapa final do pipeline.
 ## Como executar
 Invoque o subagente **`ig-validator`**:
 1. `sushi .` — gate obrigatório, **0 Errors**.
-2. Build completo (se Java 11+): `./_updatePublisher.sh` (1ª vez) + `./_genonce.sh`.
+2. Build completo (se Java 11+): baixar `input-cache/publisher.jar` na 1ª vez (ver `docs/cookbooks/build-ig.md`) e rodar `java -jar input-cache/publisher.jar publisher -ig .`.
 3. Revisar `output/qa.html`; conferir critérios de aceite do PRD.
 4. Registrar armadilhas em `docs/hard-earned-lessons.md`.
 

@@ -10,9 +10,17 @@ sushi .
 
 ## Build completo — IG Publisher (requer Java 11+)
 ```bash
-./_updatePublisher.sh   # 1ª vez: baixa input-cache/publisher.jar
-./_genonce.sh           # roda SUSHI + IG Publisher
+# 1ª vez (e para atualizar): baixa o IG Publisher para input-cache/ (fora do git)
+mkdir -p input-cache
+curl -L https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar -o input-cache/publisher.jar
+
+# gerar o IG
+sushi .
+java -jar input-cache/publisher.jar publisher -ig .
 ```
+- Os scripts `_genonce.*` e `_updatePublisher.*` foram removidos do repositório (14/12/2026): o IG
+  Publisher passou a recusar scripts versionados na raiz do IG, porque eles rodam na máquina de quem
+  gera o IG. Use os comandos acima.
 - Saída: `output/index.html` e `output/qa.html` (relatório de QA).
 - **Aceite:** 0 erros de QA; links e referências resolvidos.
 
@@ -27,13 +35,13 @@ sushi .
 ## CI / GitHub Actions
 O workflow [`.github/workflows/build-and-publish.yml`](../../.github/workflows/build-and-publish.yml)
 compila o IG na imagem oficial **`hl7fhir/ig-publisher-base`** (Java + Ruby/Jekyll + Node + SUSHI) e
-publica `output/` no **GitHub Pages**:
+publica o site numa imagem nginx no **ghcr.io**, usada pelo servidor do NUTES:
 
 - **Gatilho:** push na `main` ou execução manual (`workflow_dispatch`).
-- **Job `build`:** `_updatePublisher.sh -y` → `_genonce.sh` → falha se o QA tiver erros →
-  `upload-pages-artifact` com `path: output`.
-- **Job `deploy`:** `deploy-pages` publica o artefato.
+- **Job `build`:** baixa o `publisher.jar` → `java -jar publisher.jar publisher -ig .` → mostra o
+  resumo do QA (erros de QA só geram aviso) → artefato `site` com `output/`.
+- **Job `image`:** gera e publica `ghcr.io/brunovitorp/mareia-ig:latest`.
 
-**Pré-requisito (uma vez):** em *Settings → Pages*, definir **Source = GitHub Actions**
-(ou via `gh api -X POST repos/<owner>/<repo>/pages -f build_type=workflow`).
-Site final: `https://<owner>.github.io/mareIA-ig/`.
+**Publicar no ar:** no servidor 150.161.6.124, `cd /opt/mareia-ig && docker compose pull mareia-ig &&
+docker compose up -d mareia-ig`. Site final: `https://mareia.nutes.ufpe.br/ig/`.
+O GitHub Pages deixou de ser usado.

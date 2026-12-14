@@ -46,5 +46,5 @@ input/fsh/
 
 ```bash
 sushi .                 # FSH → JSON em fsh-generated/ (DEVE DAR 0 ERROS)
-_genonce.bat            # Executa o IG Publisher da HL7 e gera o site em output/
+java -jar input-cache/publisher.jar publisher -ig .   # IG Publisher da HL7: gera o site em output/ (baixar o publisher.jar na 1ª vez: ver docs/cookbooks/build-ig.md)
 ```
