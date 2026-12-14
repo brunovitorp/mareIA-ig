@@ -4,10 +4,8 @@ const https = require('https');
 
 const srcDir = path.join(__dirname, 'input', 'images-source');
 const outDir = path.join(__dirname, 'input', 'images');
-const incDir = path.join(__dirname, 'input', 'includes');
 
 if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
-if (!fs.existsSync(incDir)) fs.mkdirSync(incDir, { recursive: true });
 
 async function renderPlantUml(inputFile, outputFile) {
   const content = fs.readFileSync(inputFile, 'utf8');
@@ -42,11 +40,10 @@ async function main() {
   for (const file of files) {
     const srcFile = path.join(srcDir, file);
     const outFile = path.join(outDir, file.replace('.plantuml', '.svg'));
-    const incFile = path.join(incDir, file.replace('.plantuml', '.svg'));
     try {
       await renderPlantUml(srcFile, outFile);
-      // Also copy to includes so Liquid {% include %} works if used
-      fs.copyFileSync(outFile, incFile);
+      // Nao copiar para input/includes: o IG Publisher ja renderiza
+      // input/images-source/*.plantuml em _includes, e a copia duplicava o arquivo.
     } catch (err) {
       console.error(`Error rendering ${file}:`, err.message);
     }
