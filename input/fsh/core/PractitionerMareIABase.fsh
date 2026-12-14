@@ -19,7 +19,7 @@ Description: "Perfil base para profissionais de saúde e agentes comunitários d
 * identifier[cns].system = "https://saude.gov.br/fhir/sid/cns"
 * identifier[cns] ^short = "CNS do Profissional"
 
-* identifier[cpf].system = "https://receita.fazenda.gov.br/fhir/sid/cpf"
+* identifier[cpf].system = "https://rnds.saude.gov.br/fhir/r4/NamingSystem/cpf"
 * identifier[cpf] ^short = "CPF do Profissional"
 
 * identifier[conselho].system = "https://saude.gov.br/fhir/sid/conselho-profissional"

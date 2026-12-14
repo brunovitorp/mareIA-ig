@@ -9,7 +9,7 @@ Description: "Trabalhadora rural fictícia utilizada para validar o perfil Pacie
 
 * identifier[cpf].use = #official
 * identifier[cpf].type = http://terminology.hl7.org/CodeSystem/v2-0203#TAX "Tax ID number"
-* identifier[cpf].system = "https://receita.fazenda.gov.br/fhir/sid/cpf"
+* identifier[cpf].system = "https://rnds.saude.gov.br/fhir/r4/NamingSystem/cpf"
 * identifier[cpf].value = "12345678901"
 
 * identifier[cns].use = #official

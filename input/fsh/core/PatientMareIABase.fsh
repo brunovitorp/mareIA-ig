@@ -19,7 +19,7 @@ Description: "Perfil base de Paciente SUS compartilhado entre todas as linhas de
 * identifier[cns].value 1..1 MS
 * identifier[cns] ^short = "Cartão Nacional de Saúde (CNS)"
 
-* identifier[cpf].system = "https://receita.fazenda.gov.br/fhir/sid/cpf"
+* identifier[cpf].system = "https://rnds.saude.gov.br/fhir/r4/NamingSystem/cpf"
 * identifier[cpf].value 1..1 MS
 * identifier[cpf] ^short = "Cadastro de Pessoas Físicas (CPF)"
 
